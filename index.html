@@ -1,0 +1,444 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>You're Invited! | Shivasagar & Swati</title>
+
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* Custom styles for elegance and font application */
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background-color: #fcfcfc; /* Light cream background */
+
+        }
+
+        .playfair {
+
+            font-family: 'Playfair Display', serif;
+
+        }
+
+        /* Custom scrollbar for a cleaner look */
+
+        ::-webkit-scrollbar {
+
+            width: 8px;
+
+        }
+
+        ::-webkit-scrollbar-thumb {
+
+            background: #b8860b; /* Darker Gold */
+
+            border-radius: 4px;
+
+        }
+
+        ::-webkit-scrollbar-track {
+
+            background: #f7f7f7;
+
+        }
+
+
+        /* Animation for floating emojis */
+
+        @keyframes float {
+
+            0% { transform: translateY(0px); }
+
+            50% { transform: translateY(-10px); }
+
+            100% { transform: translateY(0px); }
+
+        }
+
+
+        .float-animation {
+
+            animation: float 3s ease-in-out infinite;
+
+        }
+
+        .float-animation-delay {
+
+            animation: float 3s ease-in-out infinite;
+
+            animation-delay: 0.5s; /* Slightly delay one to make it feel more organic */
+
+        }
+
+    </style>
+
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-start text-gray-800 p-4 md:p-8">
+
+
+    <!-- Firebase SDK Imports (Mandatory Boilerplate) --><script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+
+        // Global variables provided by the environment
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+
+        let db, auth;
+
+
+        if (firebaseConfig) {
+
+            try {
+
+                const app = initializeApp(firebaseConfig);
+
+                db = getFirestore(app);
+
+                auth = getAuth(app);
+
+                setLogLevel('Debug');
+
+
+                // Authentication setup
+
+                async function authenticateUser() {
+
+                    try {
+
+                        if (initialAuthToken) {
+
+                            await signInWithCustomToken(auth, initialAuthToken);
+
+                        } else {
+
+                            await signInAnonymously(auth);
+
+                        }
+
+                        const userId = auth.currentUser?.uid || crypto.randomUUID();
+
+                        console.log("Firebase initialized. User ID:", userId);
+
+                    } catch (error) {
+
+                        console.error("Firebase Auth error:", error.message);
+
+                    }
+
+                }
+
+
+                authenticateUser();
+
+
+            } catch (error) {
+
+                console.error("Firebase initialization failed:", error.message);
+
+            }
+
+        } else {
+
+            console.warn("Firebase configuration not found. Running in standalone mode.");
+
+        }
+
+    </script>
+
+
+    <!-- Main Invitation Card Container --><div id="invitation-card" class="w-full max-w-2xl bg-white shadow-2xl rounded-2xl overflow-hidden mt-4 mb-8 md:mt-10 md:mb-12 border border-gray-100">
+
+
+        <!-- Header / Banner Area --><div class="h-48 bg-cover bg-center flex items-end p-6" style="background-image: url('https://placehold.co/800x300/f5f5dc/8b4513?text=Shivasagar+%26+Swati+Wedding');">
+
+             <!-- Placeholder Image: Replace with an actual beautiful photo or graphic --><h1 class="playfair text-4xl md:text-5xl font-bold text-white tracking-wider drop-shadow-lg">
+
+                We're Getting Married!
+
+            </h1>
+
+        </div>
+
+
+        <!-- Invitation Details Section --><div class="p-6 md:p-8 space-y-8">
+
+            <header class="text-center">
+
+                <!-- Groom (Shivasagar) then Bride (Swati) Emojis with animation --><div class="flex justify-center items-center space-x-4 mb-4">
+
+                    <!-- Groom Emoji (Shivasagar) --><div class="flex items-center justify-center w-24 h-24 rounded-full border-4 border-amber-300 shadow-md bg-white transform hover:scale-110 transition-transform duration-300 float-animation">
+
+                        <span class="text-6xl" role="img" aria-label="Groom Emoji">🤵‍♂️</span>
+
+                    </div>
+
+                    <span class="playfair text-4xl text-amber-700 font-bold">&hearts;</span>
+
+                    <!-- Bride Emoji (Swati) --><div class="flex items-center justify-center w-24 h-24 rounded-full border-4 border-amber-300 shadow-md bg-white transform hover:scale-110 transition-transform duration-300 float-animation-delay">
+
+                        <span class="text-6xl" role="img" aria-label="Bride Emoji">👰‍♀️</span>
+
+                    </div>
+
+                </div>
+
+                <h2 class="playfair text-3xl md:text-4xl font-light text-amber-700">
+
+                    Shivasagar & Swati
+
+                </h2>
+
+                <p class="text-xl mt-2 text-gray-600">Request the pleasure of your company</p>
+
+            </header>
+
+
+            <!-- Key Event Details --><div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+
+                <div class="p-4 bg-amber-50 rounded-xl border border-amber-100 shadow-sm">
+
+                    <p class="text-xs uppercase tracking-widest text-amber-600">Date & Time</p>
+
+                    <p class="playfair text-2xl font-bold mt-1">Saturday, June 14, 2025</p>
+
+                    <p class="text-lg text-gray-600">5:00 PM onwards</p>
+
+                </div>
+
+                <div class="p-4 bg-amber-50 rounded-xl border border-amber-100 shadow-sm">
+
+                    <p class="text-xs uppercase tracking-widest text-amber-600">Venue</p>
+
+                    <p class="playfair text-2xl font-bold mt-1">The Grand Ballroom</p>
+
+                    <p class="text-lg text-gray-600">123 Ceremony Lane, City, State</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Personalized Message --><section class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+
+                <h3 class="text-2xl font-semibold mb-3 text-amber-700">A Personal Note</h3>
+
+                <p class="text-gray-700 leading-relaxed italic">
+
+                    "From the moment we met, we knew our lives were meant to intertwine. We are so excited to celebrate the start of our journey with all the people who have supported us. Your presence is the only gift we truly need, and we can't wait to share this magical day with you!"
+
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- Donation Request & Payment Section --><div class="bg-amber-50 p-6 md:p-8 space-y-6 border-t border-amber-200">
+
+            <h3 class="playfair text-2xl font-bold text-center text-amber-800">Your Generosity, Our Cause</h3>
+
+            <p class="text-center text-gray-700 leading-relaxed max-w-lg mx-auto">
+
+                In lieu of traditional gifts, we kindly request that you consider making a donation to a cause close to our hearts: the **[Name of Charity/Cause]**. Your contribution will help us celebrate our union by giving back to the community.
+
+            </p>
+
+
+            <!-- Payment Methods --><div class="space-y-4 pt-4">
+
+                <!-- UPI / Digital Payment --><div class="bg-white p-5 rounded-xl shadow-md border border-amber-100">
+
+                    <h4 class="text-xl font-semibold mb-3 text-gray-800 flex items-center">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m-6-2h2m-2-4h2m6-2h2m-2-4h2m-6 4h2m-2 2h2m6-2h2m-2 4h2M5 3a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2H5z" />
+
+                        </svg>
+
+                        Instant Payment (UPI)
+
+                    </h4>
+
+                    <p class="text-sm text-gray-500 mb-2">Click to copy the UPI ID directly:</p>
+
+                    <div class="flex items-center justify-between space-x-2">
+
+                        <input id="upi-input" type="text" readonly value="shivasagarswati2025@upi" class="flex-grow p-2 text-lg border border-gray-300 rounded-lg bg-gray-50 font-mono focus:outline-none truncate">
+
+                        <button onclick="copyToClipboard('upi-input', this)"
+
+                                class="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-4 rounded-lg shadow-lg transition duration-150 transform hover:scale-105 active:scale-95 text-sm whitespace-nowrap">
+
+                            Copy ID
+
+                        </button>
+
+                    </div>
+
+                    <div id="upi-copy-status" class="mt-2 text-sm text-green-600 opacity-0 transition-opacity duration-300 h-4"></div>
+
+                </div>
+
+
+                <!-- Bank Transfer --><div class="bg-white p-5 rounded-xl shadow-md border border-amber-100">
+
+                    <h4 class="text-xl font-semibold mb-3 text-gray-800 flex items-center">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+
+                        </svg>
+
+                        Bank Transfer Details
+
+                    </h4>
+
+                    <ul class="text-gray-700 text-sm space-y-1">
+
+                        <li><strong>Account Holder:</strong> Swati S. Kumar</li>
+
+                        <li><strong>Account Number:</strong> <span id="acct-number">1234567890</span>
+
+                            <button onclick="copyToClipboard('acct-number', this)" class="text-amber-600 hover:text-amber-800 text-xs ml-2 underline">Copy</button>
+
+                        </li>
+
+                        <li><strong>IFSC Code:</strong> IFSCC000123</li>
+
+                        <li><strong>Bank Name:</strong> Generous Bank</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer --><footer class="text-center p-4 text-sm text-gray-500 bg-gray-100">
+
+            Kindly RSVP by May 1st. | We look forward to celebrating with you!
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- JavaScript for Copy Functionality --><script>
+
+        /**
+
+         * Copies the content of an element to the clipboard and shows a status message.
+
+         * @param {string} elementId - The ID of the input or element containing text to copy.
+
+         * @param {HTMLElement} buttonElement - The button that was clicked.
+
+         */
+
+        function copyToClipboard(elementId, buttonElement) {
+
+            const element = document.getElementById(elementId);
+
+            let textToCopy;
+
+
+            if (element.tagName === 'INPUT') {
+
+                textToCopy = element.value;
+
+            } else {
+
+                textToCopy = element.textContent;
+
+            }
+
+
+            // Fallback for secure copy in iframe/limited environments
+
+            try {
+
+                // Create a temporary textarea to hold the text
+
+                const tempTextArea = document.createElement('textarea');
+
+                tempTextArea.value = textToCopy;
+
+                document.body.appendChild(tempTextArea);
+
+                tempTextArea.select();
+
+                document.execCommand('copy');
+
+                document.body.removeChild(tempTextArea);
+
+
+                // Show success status
+
+                const originalText = buttonElement.textContent;
+
+                buttonElement.textContent = 'Copied!';
+
+                buttonElement.classList.add('bg-green-600', 'hover:bg-green-700');
+
+                buttonElement.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+
+
+                setTimeout(() => {
+
+                    buttonElement.textContent = originalText;
+
+                    buttonElement.classList.add('bg-amber-600', 'hover:bg-amber-700');
+
+                    buttonElement.classList.remove('bg-green-600', 'hover:bg-green-700');
+
+                }, 1500);
+
+
+            } catch (err) {
+
+                console.error('Could not copy text: ', err);
+
+                // Note: Using a custom modal/message box is preferred over alert() in a real application.
+
+                // For this template, we stick to non-alert alternatives.
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
